@@ -15,14 +15,14 @@ MAX_UTF8 = 140
 
 
 def check_line(text):
-    """Raise when the line breaks the 1-140 char, single-line gate."""
+    """Raise when the line breaks the one-line, 1-140 char gate."""
     size = len(text.encode("utf-8"))
     if not 1 <= size <= MAX_UTF8:
-        raise ValueError(f"entry must be 1-{MAX_UTF8} UTF-8 chars, got {size}")
+        raise ValueError(f"line must be 1-{MAX_UTF8} UTF-8 chars, got {size}")
     if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
+        raise ValueError("line must be a single line, no newlines allowed")
     if text != text.strip():
-        raise ValueError("entry must not have leading or trailing whitespace")
+        raise ValueError("line must have no leading or trailing whitespace")
 
 
 def save_line(text, path="/output/entry.txt"):
